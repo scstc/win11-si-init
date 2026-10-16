@@ -21,7 +21,7 @@
 | 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
 | 语言与工具链 | Node.js | 24.20.0 LTS（脚本默认）/ 26.8.1 Current（自选） | winget | [04-nodejs.md](docs/04-nodejs.md) |
 | 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
-| 语言与工具链 | jq（statusLine 依赖） | 1.8.2 | winget | [08-claude-code.md](docs/08-claude-code.md) |
+| 语言与工具链 | jq（statusLine 依赖） | 1.8.2 | winget | [18-jq-statusline.md](docs/18-jq-statusline.md) |
 | 语言与工具链 | WSL 3.x | 3.0.3 | `wsl --install --web-download` | [12-wsl.md](docs/12-wsl.md) |
 | AI 工具 | Claude Code | 2.1.301 | 官方 `irm` 脚本 | [08-claude-code.md](docs/08-claude-code.md) |
 | AI 工具 | Codex CLI | 0.163.0 | 官方 `irm` 脚本 | [09-codex.md](docs/09-codex.md) |
@@ -100,6 +100,7 @@ Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFIL
 | [15-orca.md](docs/15-orca.md) | Orca：ADE 智能体开发环境，把 Claude Code / Codex 等多智能体并行编排的「舰队指挥台」 |
 | [16-coreutils.md](docs/16-coreutils.md) | Coreutils for Windows：微软官方 79 个 Unix 命令，pwsh 里裸敲 ls/cat + la 别名 |
 | [17-genoffice.md](docs/17-genoffice.md) | GenOffice：Genspark 开源 AI Office，Word/Excel/PPT/PDF + Super Agent，排版不翻车 |
+| [18-jq-statusline.md](docs/18-jq-statusline.md) | jq + Claude Code 两行状态栏：✳模型·版本·目录·(分支)·增删行 / 🧠上下文进度条·轮数·时长·时钟 |
 
 ## License 与贡献
 
