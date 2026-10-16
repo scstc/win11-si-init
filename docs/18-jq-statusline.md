@@ -58,7 +58,7 @@ CR=$'\e[31m' R=$'\e[0m'
 # 上下文用量：transcript 最近一条 usage（input + cache_read + cache_creation）
 ctx_str=""
 if [ -n "$transcript" ] && [ -f "$transcript" ]; then
-  used=$(tac "$transcript" 2>/dev/null | jq -r 'select(.message.usage != null) | .message.usage |
+  used=$({ command -v tac >/dev/null 2>&1 && tac "$transcript" 2>/dev/null || tail -r "$transcript" 2>/dev/null; } | jq -r 'select(.message.usage != null) | .message.usage |
       ((.input_tokens // 0) + (.cache_read_input_tokens // 0) + (.cache_creation_input_tokens // 0))' 2>/dev/null | head -1)
   if [ -n "$used" ] && [ "$used" -gt 0 ] 2>/dev/null; then
     limit=200000
