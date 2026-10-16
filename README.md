@@ -1,0 +1,91 @@
+# win11-si-init
+
+> 全新 Windows 11 → 30 分钟，搭好一台能跑 Claude Code / Codex 的 AI 开发工作站。SI = Super Intelligence。
+
+本手册由一份**真实的全新 Win11 装机记录**改写而来：所有版本号、安装命令、踩坑记录都来自实际安装与验证（版本截至 2026-10），不是官网文档的拼贴。每篇统一结构：**安装 → 验证 → 配置 → 常见坑**，所有命令块可直接复制执行。
+
+适用对象：拿到一台全新 Win11（或刚重装系统）、需要跑 AI 编程工具链的开发者。不需要提前装任何东西——Win11 自带 winget 和 Windows PowerShell，从零开始即可。
+
+文中 `<你的GitHub用户名>`、`<你的邮箱>`、`<你的GitLab地址>` 等尖括号内容是占位符，替换成你自己的值再执行。
+
+## 读完你能得到什么
+
+一台具备以下完整工具链的工作站（版本截至 2026-10，会随时间变化，以命令实际输出为准）：
+
+| 层 | 组件 | 版本 | 渠道 | 文档 |
+|---|---|---|---|---|
+| 终端底座 | PowerShell 7 | 7.6.7（7.6 LTS） | GitHub MSI | [01-powershell.md](docs/01-powershell.md) |
+| 终端底座 | Windows Terminal | 1.25 | winget（预装升级） | [02-windows-terminal.md](docs/02-windows-terminal.md) |
+| 终端底座 | Oh My Posh + Nerd Font | 31.8.0 / CaskaydiaCove NF | winget | [05-oh-my-posh.md](docs/05-oh-my-posh.md) |
+| 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
+| 语言与工具链 | Node.js | 26.8.1（npm 11.19.0） | winget | [04-nodejs.md](docs/04-nodejs.md) |
+| 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
+| 语言与工具链 | WSL 3.x | 3.0.3 | `wsl --install --web-download` | [12-wsl.md](docs/12-wsl.md) |
+| AI 工具 | Claude Code | 2.1.301 | 官方 `irm` 脚本 | [08-claude-code.md](docs/08-claude-code.md) |
+| AI 工具 | Codex CLI | 0.163.0 | 官方 `irm` 脚本 | [09-codex.md](docs/09-codex.md) |
+| AI 工具 | cc-switch | 4.0.13 | GitHub MSI | [10-cc-switch.md](docs/10-cc-switch.md) |
+| 账号与协作 | SSH 密钥（ed25519） | — | `ssh-keygen` | [06-ssh-github.md](docs/06-ssh-github.md) |
+| 账号与协作 | GitHub CLI | 2.102.0 | winget + 设备码授权 | [07-github-cli.md](docs/07-github-cli.md) |
+| 账号与协作 | GitLab CLI（glab） | 1.123.0 | winget + PAT | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
+| 可选 | Orca（AI 浏览器） | 1.4.224 | winget | [15-orca.md](docs/15-orca.md) |
+| 可选 | DBX（数据库客户端） | 0.6.45 | winget | [14-dbx.md](docs/14-dbx.md) |
+
+## 快速开始
+
+前置一步（仅全新机器需要）：先装 PowerShell 7 本体，装完重开终端，以下命令都在 PowerShell 7 里执行——
+
+```powershell
+winget install --id Microsoft.PowerShell -e --installer-type wix   # 必须带 wix，原因见 docs/01
+```
+
+然后在仓库根目录依次跑三条命令：
+
+```powershell
+# ① 基础层（免管理员）：Terminal 升级 / Oh My Posh + 字体 / VS Code + AI 扩展 / Claude Code / Codex
+pwsh -ExecutionPolicy Bypass -File .\scripts\install-basic.ps1
+
+# ② 系统层（管理员窗口）：Git / Node.js / gh / glab / WSL 3.x（含 WSL，装完需重启电脑一次）
+pwsh -ExecutionPolicy Bypass -File .\scripts\install-admin.ps1
+
+# ③ 重启并重开终端后：装提示符模板（Oh My Posh + 历史预测；-Force 覆盖仅适合全新机器，已有 $PROFILE 的手动合并）
+pwsh -Command "Copy-Item .\scripts\profile.template.ps1 $PROFILE -Force"
+```
+
+两条注意事项：
+
+- ① 必须在**纯 PowerShell 窗口**里跑，别从 Git Bash 发起——Codex 官方安装器会被 MSYS 的 tar 污染 PATH 而失败（详见 [09-codex.md](docs/09-codex.md)）。
+- 已有 Node 环境的机器，也可以跑 `node .\cli.mjs`（或发布后 `npx win11-si-init`）进入交互菜单，效果等同上面三条命令。
+
+不想克隆仓库？**零依赖一行命令**（从本仓库直拉脚本，连 Node 都不需要）：
+
+```powershell
+irm https://raw.githubusercontent.com/scstc/win11-si-init/main/scripts/install-basic.ps1 | iex
+```
+
+脚本与各篇文档的「安装」小节一一对应：只想装好，跑脚本即可；想知其所以然（以及坑在哪），按 `docs/` 顺序读。全书踩坑另有速查表：[troubleshooting.md](troubleshooting.md)（症状 / 根因 / 解法各一行）。
+
+## docs/ 目录导航
+
+| 文档 | 一句话简介 |
+|---|---|
+| [01-powershell.md](docs/01-powershell.md) | PowerShell 7：一切命令的家，先装它，且必须避开 winget 默认装商店沙箱版的陷阱 |
+| [02-windows-terminal.md](docs/02-windows-terminal.md) | Windows Terminal：多标签终端，AI 代理一个标签、日志一个标签的基本工位 |
+| [03-git.md](docs/03-git.md) | Git：版本控制本体，装上它 Claude Code 的 Bash 工具才可用 |
+| [04-nodejs.md](docs/04-nodejs.md) | Node.js：多数 AI CLI 的运行时，LTS 直装足够，多版本共存才考虑 fnm |
+| [05-oh-my-posh.md](docs/05-oh-my-posh.md) | Oh My Posh + Nerd Font：提示符显示 git 分支与状态，图标不再是方块 |
+| [06-ssh-github.md](docs/06-ssh-github.md) | SSH 密钥：ed25519 生成、ssh-agent 服务自启、私钥永不进仓库 |
+| [07-github-cli.md](docs/07-github-cli.md) | GitHub CLI：设备码登录、noreply 邮箱防隐私泄露、公钥免网页上传 |
+| [08-claude-code.md](docs/08-claude-code.md) | Claude Code：官方一行命令装 native 版，自动更新，别混装 winget 版 |
+| [09-codex.md](docs/09-codex.md) | Codex CLI：OpenAI 的编程代理，官方安装器有 Git Bash 环境大坑 |
+| [10-cc-switch.md](docs/10-cc-switch.md) | cc-switch：十个 AI 工具的供应商配置一键切换，集中管理 MCP 与 Skills |
+| [11-vscode.md](docs/11-vscode.md) | VS Code：默认终端指向 pwsh，挂 Claude Code / Copilot 扩展与设置同步 |
+| [12-wsl.md](docs/12-wsl.md) | WSL 3.x：不要用 winget 装（源里是 2.x 旧版），直装 3.x 自带 wslc 容器指令 |
+| [13-gitlab-cli.md](docs/13-gitlab-cli.md) | GitLab CLI：对接自建 GitLab 实例，PAT 登录与 http 协议坑的修法 |
+| [14-dbx.md](docs/14-dbx.md) | DBX：15MB 轻量数据库客户端，MySQL 到 ClickHouse 一个不落 |
+| [15-orca.md](docs/15-orca.md) | Orca：Stably 出品的 AI 浏览器，一条 winget 的事 |
+
+## License 与贡献
+
+- 本仓库以 **MIT** 授权（见 [LICENSE](LICENSE)），可自由使用与修改，保留版权声明即可。
+- 欢迎提 Issue / PR：版本号过期、命令失效、新踩的坑都是有效贡献。更新版本号时请注明查询日期（如「截至 2026-10」），方便后来者判断时效；新坑先查 [troubleshooting.md](troubleshooting.md) 避免重复收录。
+- 贡献红线：**不要**在 Issue、PR 或文档中提交任何真实 IP、内网地址、账号名、邮箱或 token 样值，一律用 `<占位符>` 代替。

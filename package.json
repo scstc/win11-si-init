@@ -1,0 +1,35 @@
+{
+  "name": "win11-si-init",
+  "version": "0.1.0",
+  "description": "SI = Super Intelligence. Turn a fresh Windows 11 into an AI dev workstation in one command — Claude Code, Codex, cc-switch, Oh My Posh, WSL 3.x and more.",
+  "type": "module",
+  "bin": {
+    "win11-si-init": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "scripts/",
+    "README.md",
+    "docs/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "windows",
+    "win11",
+    "ai",
+    "claude-code",
+    "codex",
+    "setup",
+    "initialization",
+    "oh-my-posh",
+    "wsl"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scstc/win11-si-init.git"
+  }
+}

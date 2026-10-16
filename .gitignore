@@ -1,0 +1,5 @@
+# 本仓库是纯文档/脚本仓库，忽略常见杂物
+.DS_Store
+Thumbs.db
+*.log
+logs/
