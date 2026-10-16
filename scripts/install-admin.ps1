@@ -24,6 +24,9 @@ Write-Host 'GitHub CLI 完成' -ForegroundColor Cyan
 winget install --id GLab.GLab -e --accept-package-agreements --accept-source-agreements
 Write-Host 'GitLab CLI 完成' -ForegroundColor Cyan
 
+winget install --id Microsoft.Coreutils -e --accept-package-agreements --accept-source-agreements
+Write-Host 'Coreutils for Windows 完成（会自动向 $PROFILE 注入集成块）' -ForegroundColor Cyan
+
 if (-not $SkipWsl) {
     if ($WslNoDistribution) {
         wsl --install --web-download --no-distribution

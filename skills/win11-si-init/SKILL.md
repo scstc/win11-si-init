@@ -54,7 +54,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\w
 | cc-switch | `winget upgrade --id farion1231.CC-Switch -e` | 追最新可去 GitHub Releases 下 MSI |
 | PowerShell | `winget upgrade --id Microsoft.PowerShell -e --installer-type wix` | ⚠️ 不带 `--installer-type wix` 会装成商店沙箱版 |
 | WSL | `wsl --update --web-download` | ⚠️ 不走 winget（源里是旧版） |
-| winget 渠道其余 | `winget upgrade --id <ID> -e` | Git.Git / OpenJS.NodeJS(.LTS) / Microsoft.WindowsTerminal / JanDeDobbeleer.OhMyPosh / Microsoft.VisualStudioCode / GitHub.cli / GLab.GLab / StablyAI.Orca / t8y2.DBX |
+| winget 渠道其余 | `winget upgrade --id <ID> -e` | Git.Git / OpenJS.NodeJS(.LTS) / Microsoft.WindowsTerminal / JanDeDobbeleer.OhMyPosh / Microsoft.VisualStudioCode / GitHub.cli / GLab.GLab / StablyAI.Orca / t8y2.DBX / Microsoft.Coreutils |
 
 - winget 的 MSI 类升级（Git/Node/gh/PowerShell 等）需要管理员权限：用 `Start-Process pwsh -Verb RunAs` 提权执行并告知用户会弹 UAC。
 - 每项升级后验证版本（`--version` / `winget list`），如实汇报成功与失败。

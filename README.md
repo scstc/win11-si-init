@@ -17,6 +17,7 @@
 | 终端底座 | PowerShell 7 | 7.6.7（7.6 LTS） | GitHub MSI | [01-powershell.md](docs/01-powershell.md) |
 | 终端底座 | Windows Terminal | 1.25 | winget（预装升级） | [02-windows-terminal.md](docs/02-windows-terminal.md) |
 | 终端底座 | Oh My Posh + Nerd Font | 31.8.0 / CaskaydiaCove NF | winget | [05-oh-my-posh.md](docs/05-oh-my-posh.md) |
+| 终端底座 | Coreutils for Windows（微软官方） | 2026.9.3（uutils 0.11.0） | winget | [16-coreutils.md](docs/16-coreutils.md) |
 | 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
 | 语言与工具链 | Node.js | 24.20.0 LTS（脚本默认）/ 26.8.1 Current（自选） | winget | [04-nodejs.md](docs/04-nodejs.md) |
 | 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
@@ -95,6 +96,7 @@ Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFIL
 | [13-gitlab-cli.md](docs/13-gitlab-cli.md) | GitLab CLI：对接自建 GitLab 实例，PAT 登录与 http 协议坑的修法 |
 | [14-dbx.md](docs/14-dbx.md) | DBX：15MB 轻量数据库客户端，MySQL 到 ClickHouse 一个不落 |
 | [15-orca.md](docs/15-orca.md) | Orca：ADE 智能体开发环境，把 Claude Code / Codex 等多智能体并行编排的「舰队指挥台」 |
+| [16-coreutils.md](docs/16-coreutils.md) | Coreutils for Windows：微软官方 79 个 Unix 命令，pwsh 里裸敲 ls/cat + la 别名 |
 
 ## License 与贡献
 
