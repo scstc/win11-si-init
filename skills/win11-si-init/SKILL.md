@@ -1,6 +1,6 @@
 ---
-name: check-updates
-description: 巡检 win11-si-init 工具链（Claude Code、Codex、cc-switch、PowerShell、Git、Node、Terminal、Oh My Posh、VS Code、WSL、gh、glab、Orca、DBX）的本机版本与最新版本，给出升级建议；用户同意则直接执行升级，不同意则提供手动升级命令。当用户说"检查更新 / 哪些有新版本 / check updates / 升级软件"时使用。
+name: win11-si-init
+description: win11-si-init 仓库的随行技能：巡检工具链（Claude Code、Codex、cc-switch、PowerShell、Git、Node、Terminal、Oh My Posh、VS Code、WSL、gh、glab、Orca、DBX）的本机版本与最新版本，给出升级建议；用户同意则直接执行升级，不同意则提供手动升级命令，支持忽略规则。当用户说"检查更新 / 哪些有新版本 / check updates / 升级软件"时使用。
 ---
 
 # 工具链更新巡检
@@ -12,10 +12,10 @@ description: 巡检 win11-si-init 工具链（Claude Code、Codex、cc-switch、
 运行本技能目录下的巡检脚本（不改系统，只收集数据）：
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\check-updates\check.ps1"
+pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\win11-si-init\check.ps1"
 ```
 
-（若该路径不存在，改用仓库内的 `skills/check-updates/check.ps1`。）
+（若该路径不存在，改用仓库内的 `skills/win11-si-init/check.ps1`。）
 
 ### 第 2 步：汇总呈现
 
@@ -25,7 +25,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\c
 ### 第 3 步：征求决定
 
 用 AskUserQuestion（multiSelect）列出**所有有更新且未被忽略**的工具让用户勾选要升级哪些；无更新的工具不列。
-除勾选升级外，用户还可能给出忽略类决定，按下表落盘到 `$env:USERPROFILE\.claude\skills\check-updates\ignored.json`：
+除勾选升级外，用户还可能给出忽略类决定，按下表落盘到 `$env:USERPROFILE\.claude\skills\win11-si-init\ignored.json`：
 
 | 用户决定 | 含义 | 落盘动作 |
 |---|---|---|
@@ -82,7 +82,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\c
   "hooks": [
     {
       "type": "command",
-      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME/.claude/skills/check-updates/check.ps1\" -Quiet 2>/dev/null || true",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME/.claude/skills/win11-si-init/check.ps1\" -Quiet 2>/dev/null || true",
       "timeout": 30
     }
   ]

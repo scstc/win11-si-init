@@ -64,15 +64,15 @@ irm https://raw.githubusercontent.com/scstc/win11-si-init/main/scripts/install-b
 
 ## 配套技能：更新巡检（Claude Code 用户）
 
-装好工具链后，版本会持续更新。配套的 Claude Code 技能 `check-updates` 可以**随时一句话巡检全书 16 个工具**的本机/最新版本，征求你的决定后：同意→直接升级；拒绝→给手动命令；还支持**本次忽略 / 忽略此版本 / 永久忽略**（落盘 `ignored.json`，出新版自动重新提醒）。
+装好工具链后，版本会持续更新。配套的 Claude Code 技能 `win11-si-init`（与仓库同名）可以**随时一句话巡检全书 16 个工具**的本机/最新版本，征求你的决定后：同意→直接升级；拒绝→给手动命令；还支持**本次忽略 / 忽略此版本 / 永久忽略**（落盘 `ignored.json`，出新版自动重新提醒）。
 
 ```powershell
 # 安装技能（克隆后复制一个目录的事）
 git clone https://github.com/scstc/win11-si-init $env:TEMP\win11-si-init
-Copy-Item -Recurse $env:TEMP\win11-si-init\skills\check-updates "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFILE\.claude\skills\"
 ```
 
-装完在任意目录对 Claude Code 说「**检查更新**」即可触发。还可以更进一步：把 `-Quiet` 巡检挂到 `SessionStart` 钩子，**每次进入 Claude Code 自动检查**——有更新才提示一条、全部最新时完全静默（配置片段见 [skills/check-updates/SKILL.md](skills/check-updates/SKILL.md)）。
+装完在任意目录对 Claude Code 说「**检查更新**」即可触发。还可以更进一步：把 `-Quiet` 巡检挂到 `SessionStart` 钩子，**每次进入 Claude Code 自动检查**——有更新才提示一条、全部最新时完全静默（配置片段见 [skills/win11-si-init/SKILL.md](skills/win11-si-init/SKILL.md)）。
 
 脚本与各篇文档的「安装」小节一一对应：只想装好，跑脚本即可；想知其所以然（以及坑在哪），按 `docs/` 顺序读。全书踩坑另有速查表：[troubleshooting.md](troubleshooting.md)（症状 / 根因 / 解法各一行）。
 
