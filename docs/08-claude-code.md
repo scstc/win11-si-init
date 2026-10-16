@@ -125,7 +125,8 @@ if [ -n "$branch" ]; then
   fi
 fi
 
-line="🤖 ${C1}${model}${R}"
+CORANGE=$'\e[38;5;208m'
+line="${CORANGE}✳${R} ${C1}${model}${R}"
 [ -n "$ctx_str" ] && line="${line} 🧠 ${ctx_str}"
 line="${line} 📁 ${C2}${base}${R}"
 [ -n "$git_str" ] && line="${line} ${git_str}"
