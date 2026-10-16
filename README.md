@@ -30,6 +30,7 @@
 | 账号与协作 | GitLab CLI（glab） | 1.123.0 | winget + PAT | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
 | 可选 | Orca（ADE 智能体开发环境） | 1.4.224 | winget | [15-orca.md](docs/15-orca.md) |
 | 可选 | DBX（数据库客户端） | 0.6.45 | winget | [14-dbx.md](docs/14-dbx.md) |
+| 可选 | GenOffice（AI Office 套件） | 0.11.829 | GitHub Releases | [17-genoffice.md](docs/17-genoffice.md) |
 
 ## 快速开始
 
@@ -97,6 +98,7 @@ Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFIL
 | [14-dbx.md](docs/14-dbx.md) | DBX：15MB 轻量数据库客户端，MySQL 到 ClickHouse 一个不落 |
 | [15-orca.md](docs/15-orca.md) | Orca：ADE 智能体开发环境，把 Claude Code / Codex 等多智能体并行编排的「舰队指挥台」 |
 | [16-coreutils.md](docs/16-coreutils.md) | Coreutils for Windows：微软官方 79 个 Unix 命令，pwsh 里裸敲 ls/cat + la 别名 |
+| [17-genoffice.md](docs/17-genoffice.md) | GenOffice：Genspark 开源 AI Office，Word/Excel/PPT/PDF + Super Agent，排版不翻车 |
 
 ## License 与贡献
 

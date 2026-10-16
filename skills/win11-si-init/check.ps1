@@ -47,6 +47,12 @@ $ccLatest = (Gh-Latest 'farion1231/cc-switch') -replace '^v', ''
 $rows.Add([pscustomobject]@{ 工具 = 'cc-switch'; 本机 = $ccReg; 最新 = $ccLatest; 忽略 = (Ig-State 'cc-switch' $ccLatest); 升级方式 = 'winget upgrade farion1231.CC-Switch -e（追最新走 GitHub MSI）' })
 if ((Ver $ccReg) -and (Ver $ccLatest) -and (Ver $ccReg) -lt (Ver $ccLatest) -and -not (Is-Ignored 'cc-switch' $ccLatest)) { $pending.Add("cc-switch $($ccReg) → $($ccLatest)") }
 
+$goReg = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+    Where-Object { $_.DisplayName -like 'GenOffice*' }).DisplayVersion
+$goLatest = (Gh-Latest 'genspark-ai/genoffice') -replace '^v', ''
+$rows.Add([pscustomobject]@{ 工具 = 'GenOffice'; 本机 = $goReg; 最新 = $goLatest; 忽略 = (Ig-State 'genoffice' $goLatest); 升级方式 = '应用内检查更新，或 GitHub Releases 重跑 Setup /S' })
+if ((Ver $goReg) -and (Ver $goLatest) -and (Ver $goReg) -lt (Ver $goLatest) -and -not (Is-Ignored 'genoffice' $goLatest)) { $pending.Add("GenOffice $($goReg) → $($goLatest)") }
+
 $psLatest = (Gh-Latest 'PowerShell/PowerShell') -replace '^v', ''
 $psV = $PSVersionTable.PSVersion.ToString()
 $rows.Add([pscustomobject]@{ 工具 = 'PowerShell'; 本机 = $psV; 最新 = $psLatest; 忽略 = (Ig-State 'powershell' $psLatest); 升级方式 = 'winget upgrade Microsoft.PowerShell --installer-type wix（留在 MSI/LTS 线）' })

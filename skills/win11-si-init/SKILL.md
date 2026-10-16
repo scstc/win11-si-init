@@ -1,6 +1,6 @@
 ---
 name: win11-si-init
-description: win11-si-init 仓库的随行技能：巡检工具链（Claude Code、Codex、cc-switch、PowerShell、Git、Node、Terminal、Oh My Posh、VS Code、WSL、gh、glab、Orca、DBX）的本机版本与最新版本，给出升级建议；用户同意则直接执行升级，不同意则提供手动升级命令，支持忽略规则。当用户说"检查更新 / 哪些有新版本 / check updates / 升级软件"时使用。
+description: win11-si-init 仓库的随行技能：巡检手册工具链（Claude Code、Codex、cc-switch、GenOffice、PowerShell、Git、Node、Terminal、Oh My Posh、VS Code、WSL、gh、glab、Orca、DBX、Coreutils 等）的本机版本与最新版本，给出升级建议；用户同意则直接执行升级，不同意则提供手动升级命令，支持忽略规则。当用户说"检查更新 / 哪些有新版本 / check updates / 升级软件"时使用。
 ---
 
 # 工具链更新巡检
@@ -52,6 +52,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\w
 | Claude Code | `claude update` | ⚠️ 绝不用 winget 装/升（不自动更新+双渠道冲突） |
 | Codex CLI | `irm https://chatgpt.com/codex/install.ps1 \| iex` | ⚠️ 必须纯 PowerShell 环境；从 Git Bash 发起前先重置 `$env:Path`（Machine+User 注册表值） |
 | cc-switch | `winget upgrade --id farion1231.CC-Switch -e` | 追最新可去 GitHub Releases 下 MSI |
+| GenOffice | GitHub Releases `GenOfficeSetup-<版本>-x64.exe /S`（或应用内自更新） | ⚠️ winget 无此包 |
 | PowerShell | `winget upgrade --id Microsoft.PowerShell -e --installer-type wix` | ⚠️ 不带 `--installer-type wix` 会装成商店沙箱版 |
 | WSL | `wsl --update --web-download` | ⚠️ 不走 winget（源里是旧版） |
 | winget 渠道其余 | `winget upgrade --id <ID> -e` | Git.Git / OpenJS.NodeJS(.LTS) / Microsoft.WindowsTerminal / JanDeDobbeleer.OhMyPosh / Microsoft.VisualStudioCode / GitHub.cli / GLab.GLab / StablyAI.Orca / t8y2.DBX / Microsoft.Coreutils |
