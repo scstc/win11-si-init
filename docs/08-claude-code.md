@@ -56,7 +56,7 @@ winget install --id Git.Git -e    # 截至 2026-10 源里 2.55.0
 }
 ```
 
-**状态栏（statusLine）**：默认没有状态栏。配一个能显示「模型 | 当前目录 | git 分支 | +增行/-删行 | 累计费用」，需要 jq 解析 Claude Code 注入的 JSON：
+**状态栏（statusLine）**：默认没有状态栏。配一个显示「模型 | 上下文用量（自适应 200k/1M 窗口，颜色随占用变警示）| 当前目录 | ⎇分支 !改动 +未跟踪 ↑ahead ↓behind | +增行/-删行 | 累计费用 | Claude Code 版本」，需要 jq 解析 Claude Code 注入的 JSON（上下文用量从 transcript 实时计算）：
 
 ```powershell
 winget install --id jqlang.jq -e    # 截至 2026-10 为 1.8.2
@@ -68,17 +68,63 @@ winget install --id jqlang.jq -e    # 截至 2026-10 为 1.8.2
 #!/usr/bin/env bash
 input=$(cat)
 model=$(jq -r '.model.display_name // "?"' <<<"$input")
+model_id=$(jq -r '.model.id // ""' <<<"$input")
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
 cost=$(jq -r '.cost.total_cost_usd // 0' <<<"$input")
 added=$(jq -r '.cost.total_lines_added // 0' <<<"$input")
 removed=$(jq -r '.cost.total_lines_removed // 0' <<<"$input")
+ccver=$(jq -r '.version // ""' <<<"$input")
+transcript=$(jq -r '.transcript_path // ""' <<<"$input")
+
+C1=$'\e[36m' C2=$'\e[35m' C3=$'\e[32m' C4=$'\e[33m' C5=$'\e[90m'
+CR=$'\e[31m' R=$'\e[0m'
+
+# 上下文用量：transcript 最近一条 usage（input + cache_read + cache_creation）
+ctx_str=""
+if [ -n "$transcript" ] && [ -f "$transcript" ]; then
+  used=$(tac "$transcript" 2>/dev/null | jq -r 'select(.message.usage != null) | .message.usage |
+      ((.input_tokens // 0) + (.cache_read_input_tokens // 0) + (.cache_creation_input_tokens // 0))' 2>/dev/null | head -1)
+  if [ -n "$used" ] && [ "$used" -gt 0 ] 2>/dev/null; then
+    limit=200000
+    if grep -qiE '\[?1m\]?' <<<"$model_id"; then limit=1000000; fi
+    pct=$(( used * 100 / limit ))
+    if [ "$used" -ge 1000 ]; then uk="$(( used / 1000 ))k"; else uk="$used"; fi
+    [ "$limit" -ge 1000000 ] && lk="1M" || lk="200k"
+    if   [ "$pct" -ge 85 ]; then CC=$CR
+    elif [ "$pct" -ge 60 ]; then CC=$C4
+    else                        CC=$C3; fi
+    ctx_str="${CC}${uk}/${lk}·${pct}%${R}"
+  fi
+fi
+
 base=$(basename "$dir")
-branch=""
-[ -n "$dir" ] && [ -d "$dir" ] && branch=$(cd "$dir" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null)
-C1=$'\e[36m' C2=$'\e[35m' C3=$'\e[32m' C4=$'\e[33m' R=$'\e[0m'
-line="${C1}${model}${R} ${C2}${base}${R}"
-[ -n "$branch" ] && line="${line} ${C3}⎇ ${branch}${R}"
+
+# git 信号：⎇分支 · !改动 · +未跟踪 · ↑ahead ↓behind（相对 upstream）
+git_str=""
+branch=$(cd "$dir" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null)
+if [ -n "$branch" ]; then
+  git_str="${C3}⎇ ${branch}${R}"
+  gd=$(cd "$dir" 2>/dev/null && git status --porcelain 2>/dev/null)
+  if [ -n "$gd" ]; then
+    changed=$(grep -cvE '^\?\?' <<<"$gd" || true)
+    untracked=$(grep -c '^??' <<<"$gd" || true)
+    [ "${changed:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${CR}!${changed}${R}"
+    [ "${untracked:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C4}+${untracked}${R}"
+  fi
+  ab=$(cd "$dir" 2>/dev/null && git rev-list --left-right --count 'HEAD...@{upstream}' 2>/dev/null)
+  if [ -n "$ab" ]; then
+    ahead=$(awk '{print $1}' <<<"$ab"); behind=$(awk '{print $2}' <<<"$ab")
+    [ "${ahead:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C3}↑${ahead}${R}"
+    [ "${behind:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C4}↓${behind}${R}"
+  fi
+fi
+
+line="${C1}${model}${R}"
+[ -n "$ctx_str" ] && line="${line} ${ctx_str}"
+line="${line} ${C2}${base}${R}"
+[ -n "$git_str" ] && line="${line} ${git_str}"
 line="${line} ${C4}+${added}/-${removed} · \$$(printf '%.3f' "$cost")${R}"
+[ -n "$ccver" ] && line="${line} ${C5}v${ccver}${R}"
 printf '%s' "$line"
 ```
 
