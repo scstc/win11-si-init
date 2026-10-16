@@ -114,7 +114,7 @@ base=$(basename "$dir")
 git_str=""
 branch=$(cd "$dir" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null)
 if [ -n "$branch" ]; then
-  git_str="🌿 ${C3}${branch}${R}"
+  git_str="(${C3}${branch}${R}"
   gd=$(cd "$dir" 2>/dev/null && git status --porcelain 2>/dev/null)
   if [ -n "$gd" ]; then
     changed=$(grep -cvE '^\?\?' <<<"$gd" || true)
@@ -128,6 +128,7 @@ if [ -n "$branch" ]; then
     [ "${ahead:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ⬆ ${C3}${ahead}${R}"
     [ "${behind:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ⬇ ${C4}${behind}${R}"
   fi
+  git_str="${git_str}${R})"
 fi
 
 CORANGE=$'\e[38;5;208m'
