@@ -67,6 +67,12 @@ winget install --id jqlang.jq -e    # 截至 2026-10 为 1.8.2
 ```bash
 #!/usr/bin/env bash
 input=$(cat)
+# jq 兜底：Claude Code 进程的 PATH 若早于 jq 安装，自动补上 winget 便携版路径
+if ! command -v jq >/dev/null 2>&1; then
+  for _d in "$LOCALAPPDATA/Microsoft/WinGet/Packages"/jqlang.jq_*/; do
+    [ -x "${_d}jq.exe" ] && export PATH="${_d}:$PATH" && break
+  done
+fi
 model=$(jq -r '.model.display_name // "?"' <<<"$input")
 model_id=$(jq -r '.model.id // ""' <<<"$input")
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
