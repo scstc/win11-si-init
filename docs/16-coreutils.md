@@ -39,6 +39,23 @@ ls (uutils coreutils) 0.11.0
 
 该集成块对"未安装 coreutils 的机器"自动失效（比如 $PROFILE 随 OneDrive 同步到别的电脑），可以放心保留。
 
+## 三套命令体系如何分工（Git Bash / PowerShell / Coreutils）
+
+装完 Coreutils 后，Windows 上并存三套命令体系。**不需要任何配置，天然分层、互不冲突**（前提：装了 Git for Windows，Claude Code 默认 shell 即 Git Bash）：
+
+| 场景 | 实际使用的体系 | 原因 |
+|---|---|---|
+| Claude Code / 脚本跑 Unix 命令（ls/grep/cat…） | Git Bash 自带 GNU 工具 | MSYS 目录在 PATH 中永远优先，Coreutils 被遮蔽 |
+| Windows 专属操作（winget/注册表/服务/提权/WSL） | 显式调用 pwsh / powershell.exe | 这些只有 PowerShell 能干 |
+| 用户在 pwsh 里**交互**敲 `ls`、`la` | Microsoft Coreutils（$PROFILE 集成） | 安装器注入的 ReadLine 重写只对键盘输入生效 |
+| pwsh `-Command` 脚本态里的 `ls` | Get-ChildItem 别名 | ReadLine 钩子对脚本态无效——脚本勿依赖 coreutils |
+| 原生 cmd 里敲 `ls` | coreutils 的 ls.exe | `coreutils\bin` 在 PATH |
+
+两条原则：
+
+1. **避免在传统 cmd.exe 里执行命令**（`cmd /c`）——转义规则怪、UTF-8 编码坑、错误码不标准；Windows 侧一律用 PowerShell
+2. **脚本不依赖交互层**——coreutils 的 $PROFILE 集成是给人用的；脚本/CI 里要么用 Git Bash，要么显式全路径调用
+
 ## 常见坑
 
 - ⚠️ **目录显示约 700MB 并不是真占这么多**：每个命令都是同一二进制的硬链接，实际磁盘占用 ≈ 单个二进制。微软自己在安装目录放了个 `_why_is_this_700MB_.txt`，内容只有一句："Because they're all hardlinks."
