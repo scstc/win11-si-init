@@ -69,3 +69,24 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\c
 - 升级属于改系统的操作：**没有用户明确同意，一条升级命令都不执行**
 - PowerShell 升级不离开 MSI 线就不用 `--installer-type wix` 之外的参数组合
 - 汇报只陈述事实：哪个成功、哪个失败、失败输出是什么
+
+## 可选：进入会话自动巡检
+
+把只读巡检挂到 Claude Code 的 `SessionStart` 钩子，每次启动自动检查——**有更新才注入一条简报，全部最新时零输出、完全静默**：
+
+在 `%USERPROFILE%\.claude\settings.json` 的 `hooks.SessionStart` 数组追加（与已有钩子并存，不会覆盖）：
+
+```json
+{
+  "matcher": "startup",
+  "hooks": [
+    {
+      "type": "command",
+      "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME/.claude/skills/check-updates/check.ps1\" -Quiet 2>/dev/null || true",
+      "timeout": 30
+    }
+  ]
+}
+```
+
+已忽略的工具（ignored.json）不会触发提示；改完设置后新开会话生效，`/hooks` 可随时查看或停用。

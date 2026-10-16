@@ -72,7 +72,7 @@ git clone https://github.com/scstc/win11-si-init $env:TEMP\win11-si-init
 Copy-Item -Recurse $env:TEMP\win11-si-init\skills\check-updates "$env:USERPROFILE\.claude\skills\"
 ```
 
-装完在任意目录对 Claude Code 说「**检查更新**」即可触发。
+装完在任意目录对 Claude Code 说「**检查更新**」即可触发。还可以更进一步：把 `-Quiet` 巡检挂到 `SessionStart` 钩子，**每次进入 Claude Code 自动检查**——有更新才提示一条、全部最新时完全静默（配置片段见 [skills/check-updates/SKILL.md](skills/check-updates/SKILL.md)）。
 
 脚本与各篇文档的「安装」小节一一对应：只想装好，跑脚本即可；想知其所以然（以及坑在哪），按 `docs/` 顺序读。全书踩坑另有速查表：[troubleshooting.md](troubleshooting.md)（症状 / 根因 / 解法各一行）。
 
