@@ -98,11 +98,11 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
     if   [ "$pct" -ge 85 ]; then CC=$CR
     elif [ "$pct" -ge 60 ]; then CC=$C4
     else                        CC=$C3; fi
-    # 10 格进度条
+    # 10 格点式进度条
     filled=$(( pct / 10 )); [ "$filled" -gt 10 ] && filled=10
     bar=""
     for (( i=0; i<10; i++ )); do
-      if [ "$i" -lt "$filled" ]; then bar+="█"; else bar+="░"; fi
+      if [ "$i" -lt "$filled" ]; then bar+="●"; else bar+="·"; fi
     done
     ctx_str="${CC}${bar} ${uk}/${lk}·${pct}%${R}"
   fi
@@ -131,10 +131,12 @@ if [ -n "$branch" ]; then
 fi
 
 CORANGE=$'\e[38;5;208m'
-line1="${CORANGE}✳${R} ${C1}${model}${R} 📁 ${C2}${base}${R}"
+line1="${CORANGE}✳${R} ${C1}${model}${R}"
+[ -n "$ccver" ] && line1="${line1} ${C5}v${ccver}${R}"
+line1="${line1} 📁 ${C2}${base}${R}"
 [ -n "$git_str" ] && line1="${line1} ${git_str}"
-line2="🧠 ${ctx_str:-${C3}░░░░░░░░░░${R}} ✏️ ${C4}+${added}/-${removed}${R}"
-[ -n "$ccver" ] && line2="${line2} 🏷️ ${C5}v${ccver}${R}"
+line1="${line1} ✏️ ${C4}+${added}/-${removed}${R}"
+line2="🧠 ${ctx_str:-${C3}··········${R}}"
 printf '%s\n%s' "$line1" "$line2"
 ```
 
