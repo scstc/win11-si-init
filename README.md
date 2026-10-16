@@ -21,6 +21,7 @@
 | 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
 | 语言与工具链 | Node.js | 24.20.0 LTS（脚本默认）/ 26.8.1 Current（自选） | winget | [04-nodejs.md](docs/04-nodejs.md) |
 | 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
+| 语言与工具链 | jq（statusLine 依赖） | 1.8.2 | winget | [08-claude-code.md](docs/08-claude-code.md) |
 | 语言与工具链 | WSL 3.x | 3.0.3 | `wsl --install --web-download` | [12-wsl.md](docs/12-wsl.md) |
 | AI 工具 | Claude Code | 2.1.301 | 官方 `irm` 脚本 | [08-claude-code.md](docs/08-claude-code.md) |
 | AI 工具 | Codex CLI | 0.163.0 | 官方 `irm` 脚本 | [09-codex.md](docs/09-codex.md) |

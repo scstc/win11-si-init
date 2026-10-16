@@ -56,6 +56,45 @@ winget install --id Git.Git -e    # 截至 2026-10 源里 2.55.0
 }
 ```
 
+**状态栏（statusLine）**：默认没有状态栏。配一个能显示「模型 | 当前目录 | git 分支 | +增行/-删行 | 累计费用」，需要 jq 解析 Claude Code 注入的 JSON：
+
+```powershell
+winget install --id jqlang.jq -e    # 截至 2026-10 为 1.8.2
+```
+
+把下面内容存为 `~/.claude/statusline.sh`：
+
+```bash
+#!/usr/bin/env bash
+input=$(cat)
+model=$(jq -r '.model.display_name // "?"' <<<"$input")
+dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
+cost=$(jq -r '.cost.total_cost_usd // 0' <<<"$input")
+added=$(jq -r '.cost.total_lines_added // 0' <<<"$input")
+removed=$(jq -r '.cost.total_lines_removed // 0' <<<"$input")
+base=$(basename "$dir")
+branch=""
+[ -n "$dir" ] && [ -d "$dir" ] && branch=$(cd "$dir" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null)
+C1=$'\e[36m' C2=$'\e[35m' C3=$'\e[32m' C4=$'\e[33m' R=$'\e[0m'
+line="${C1}${model}${R} ${C2}${base}${R}"
+[ -n "$branch" ] && line="${line} ${C3}⎇ ${branch}${R}"
+line="${line} ${C4}+${added}/-${removed} · \$$(printf '%.3f' "$cost")${R}"
+printf '%s' "$line"
+```
+
+然后在 `~/.claude/settings.json` 里配置（已有其他 statusline——比如 ADE 工具注入的——就在脚本开头加一段"检测到它的环境变量就委托给它"的判断，避免互相覆盖）：
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline.sh\""
+  }
+}
+```
+
+重启 Claude Code 生效。
+
 ## 常见坑
 
 ⚠️ **误装了 winget 版**：先 `winget uninstall Anthropic.ClaudeCode` 清掉，再跑官方脚本装 native 版，避免双渠道冲突、更新失灵。
