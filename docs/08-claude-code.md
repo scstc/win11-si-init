@@ -135,15 +135,15 @@ fi
 meta=""
 if [ -n "$transcript" ] && [ -f "$transcript" ]; then
   msgs=$(grep -c '"type":"assistant"' "$transcript" 2>/dev/null || true)
-  [ "${msgs:-0}" -gt 0 ] 2>/dev/null && meta="${meta} ${C5}💬${msgs}${R}"
+  [ "${msgs:-0}" -gt 0 ] 2>/dev/null && meta="${meta} ${C5}💬 ${msgs}${R}"
 fi
 dur_ms=$(jq -r '.cost.total_duration_ms // 0' <<<"$input")
 if [ "${dur_ms:-0}" -gt 0 ] 2>/dev/null; then
   mins=$(( dur_ms / 60000 )); secs=$(( (dur_ms % 60000) / 1000 ))
   if [ "$mins" -ge 60 ]; then dur_str="$((mins/60))h$((mins%60))m"; else dur_str="${mins}m${secs}s"; fi
-  meta="${meta} ${C5}⏱${dur_str}${R}"
+  meta="${meta} ${C5}⏱ ${dur_str}${R}"
 fi
-meta="${meta} ${C5}🕐$(date +%H:%M)${R}"
+meta="${meta} ${C5}🕐 $(date +%H:%M)${R}"
 
 CORANGE=$'\e[38;5;208m'
 line1="${CORANGE}✳${R}  ${C1}${model}${R}"
