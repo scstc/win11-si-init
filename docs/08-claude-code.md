@@ -109,28 +109,28 @@ base=$(basename "$dir")
 git_str=""
 branch=$(cd "$dir" 2>/dev/null && git rev-parse --abbrev-ref HEAD 2>/dev/null)
 if [ -n "$branch" ]; then
-  git_str="${C3}⎇ ${branch}${R}"
+  git_str="🌿 ${C3}${branch}${R}"
   gd=$(cd "$dir" 2>/dev/null && git status --porcelain 2>/dev/null)
   if [ -n "$gd" ]; then
     changed=$(grep -cvE '^\?\?' <<<"$gd" || true)
     untracked=$(grep -c '^??' <<<"$gd" || true)
-    [ "${changed:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${CR}!${changed}${R}"
-    [ "${untracked:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C4}+${untracked}${R}"
+    [ "${changed:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ⚠️ ${CR}${changed}${R}"
+    [ "${untracked:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ✨ ${C4}${untracked}${R}"
   fi
   ab=$(cd "$dir" 2>/dev/null && git rev-list --left-right --count 'HEAD...@{upstream}' 2>/dev/null)
   if [ -n "$ab" ]; then
     ahead=$(awk '{print $1}' <<<"$ab"); behind=$(awk '{print $2}' <<<"$ab")
-    [ "${ahead:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C3}↑${ahead}${R}"
-    [ "${behind:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ${C4}↓${behind}${R}"
+    [ "${ahead:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ⬆ ${C3}${ahead}${R}"
+    [ "${behind:-0}" -gt 0 ] 2>/dev/null && git_str="${git_str} ⬇ ${C4}${behind}${R}"
   fi
 fi
 
-line="${C1}${model}${R}"
-[ -n "$ctx_str" ] && line="${line} ${ctx_str}"
-line="${line} ${C2}${base}${R}"
+line="🤖 ${C1}${model}${R}"
+[ -n "$ctx_str" ] && line="${line} 🧠 ${ctx_str}"
+line="${line} 📁 ${C2}${base}${R}"
 [ -n "$git_str" ] && line="${line} ${git_str}"
-line="${line} ${C4}+${added}/-${removed} · \$$(printf '%.3f' "$cost")${R}"
-[ -n "$ccver" ] && line="${line} ${C5}v${ccver}${R}"
+line="${line} ✏️ ${C4}+${added}/-${removed} · 💰 \$$(printf '%.3f' "$cost")${R}"
+[ -n "$ccver" ] && line="${line} 🏷️ ${C5}v${ccver}${R}"
 printf '%s' "$line"
 ```
 
