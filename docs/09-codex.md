@@ -37,7 +37,7 @@ codex --version
 
 预期输出（版本号截至 2026-10，以实际为准）：
 
-```
+```text
 codex-cli 0.163.0
 ```
 
@@ -53,7 +53,7 @@ codex-cli 0.163.0
 
 ⚠️ **从 Git Bash 里启动的 PowerShell 跑安装器必失败（实测踩坑）**。Git Bash 传给子进程的 PATH 把 MSYS 的 `/usr/bin` 排在前面，安装脚本调 `tar` 解包时拿到的是 MSYS 版 tar，解出来的目录结构对不上，报错：
 
-```
+```text
 Downloaded Codex package archive did not contain the expected package layout
 ```
 

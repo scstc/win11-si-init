@@ -24,7 +24,7 @@ git --version
 
 预期输出（截至 2026-10，随版本变化）：
 
-```
+```text
 git version 2.55.0.windows.1
 ```
 

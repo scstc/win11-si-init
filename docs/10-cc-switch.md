@@ -30,7 +30,7 @@ winget install --id farion1231.CC-Switch -e
 
 预期输出（截至 2026-10）：
 
-```
+```text
 4.0.13
 ```
 

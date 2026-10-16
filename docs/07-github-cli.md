@@ -22,7 +22,7 @@ gh auth status
 
 已登录且走 SSH 协议时的预期输出：
 
-```
+```text
 github.com
   ✓ Logged in to github.com account <你的GitHub用户名> (keyring)
   - Active account: true

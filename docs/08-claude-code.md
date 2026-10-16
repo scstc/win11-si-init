@@ -24,7 +24,7 @@ claude --version
 
 预期输出：
 
-```
+```text
 2.1.301 (Claude Code)
 ```
 

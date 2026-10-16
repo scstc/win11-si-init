@@ -64,7 +64,7 @@ ssh -T git@github.com
 
 首次连接会询问是否信任 GitHub 的 host key，输 `yes`。预期输出：
 
-```
+```text
 Hi <你的GitHub用户名>! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 

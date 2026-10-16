@@ -18,7 +18,7 @@
 | 终端底座 | Windows Terminal | 1.25 | winget（预装升级） | [02-windows-terminal.md](docs/02-windows-terminal.md) |
 | 终端底座 | Oh My Posh + Nerd Font | 31.8.0 / CaskaydiaCove NF | winget | [05-oh-my-posh.md](docs/05-oh-my-posh.md) |
 | 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
-| 语言与工具链 | Node.js | 26.8.1（npm 11.19.0） | winget | [04-nodejs.md](docs/04-nodejs.md) |
+| 语言与工具链 | Node.js | 24.20.0 LTS（脚本默认）/ 26.8.1 Current（自选） | winget | [04-nodejs.md](docs/04-nodejs.md) |
 | 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
 | 语言与工具链 | WSL 3.x | 3.0.3 | `wsl --install --web-download` | [12-wsl.md](docs/12-wsl.md) |
 | AI 工具 | Claude Code | 2.1.301 | 官方 `irm` 脚本 | [08-claude-code.md](docs/08-claude-code.md) |
