@@ -131,7 +131,7 @@ if [ -n "$branch" ]; then
 fi
 
 CORANGE=$'\e[38;5;208m'
-line1="${CORANGE}✳${R} ${C1}${model}${R}"
+line1="${CORANGE}✳${R}  ${C1}${model}${R}"
 [ -n "$ccver" ] && line1="${line1} ${C5}v${ccver}${R}"
 line1="${line1} 📁 ${C2}${base}${R}"
 [ -n "$git_str" ] && line1="${line1} ${git_str}"
