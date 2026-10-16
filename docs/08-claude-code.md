@@ -76,7 +76,6 @@ fi
 model=$(jq -r '.model.display_name // "?"' <<<"$input")
 model_id=$(jq -r '.model.id // ""' <<<"$input")
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
-cost=$(jq -r '.cost.total_cost_usd // 0' <<<"$input")
 added=$(jq -r '.cost.total_lines_added // 0' <<<"$input")
 removed=$(jq -r '.cost.total_lines_removed // 0' <<<"$input")
 ccver=$(jq -r '.version // ""' <<<"$input")
@@ -99,7 +98,13 @@ if [ -n "$transcript" ] && [ -f "$transcript" ]; then
     if   [ "$pct" -ge 85 ]; then CC=$CR
     elif [ "$pct" -ge 60 ]; then CC=$C4
     else                        CC=$C3; fi
-    ctx_str="${CC}${uk}/${lk}·${pct}%${R}"
+    # 10 格进度条
+    filled=$(( pct / 10 )); [ "$filled" -gt 10 ] && filled=10
+    bar=""
+    for (( i=0; i<10; i++ )); do
+      if [ "$i" -lt "$filled" ]; then bar+="█"; else bar+="░"; fi
+    done
+    ctx_str="${CC}${bar} ${uk}/${lk}·${pct}%${R}"
   fi
 fi
 
@@ -126,13 +131,11 @@ if [ -n "$branch" ]; then
 fi
 
 CORANGE=$'\e[38;5;208m'
-line="${CORANGE}✳${R} ${C1}${model}${R}"
-[ -n "$ctx_str" ] && line="${line} 🧠 ${ctx_str}"
-line="${line} 📁 ${C2}${base}${R}"
-[ -n "$git_str" ] && line="${line} ${git_str}"
-line="${line} ✏️ ${C4}+${added}/-${removed} · 💰 \$$(printf '%.3f' "$cost")${R}"
-[ -n "$ccver" ] && line="${line} 🏷️ ${C5}v${ccver}${R}"
-printf '%s' "$line"
+line1="${CORANGE}✳${R} ${C1}${model}${R} 📁 ${C2}${base}${R}"
+[ -n "$git_str" ] && line1="${line1} ${git_str}"
+line2="🧠 ${ctx_str:-${C3}░░░░░░░░░░${R}} ✏️ ${C4}+${added}/-${removed}${R}"
+[ -n "$ccver" ] && line2="${line2} 🏷️ ${C5}v${ccver}${R}"
+printf '%s\n%s' "$line1" "$line2"
 ```
 
 然后在 `~/.claude/settings.json` 里配置（已有其他 statusline——比如 ADE 工具注入的——就在脚本开头加一段"检测到它的环境变量就委托给它"的判断，避免互相覆盖）：
