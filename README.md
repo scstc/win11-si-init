@@ -33,6 +33,7 @@
 | 可选 | DBX（数据库客户端） | 0.6.45 | winget | [14-dbx.md](docs/14-dbx.md) |
 | 可选 | GenOffice（AI Office 套件） | 0.11.829 | GitHub Releases | [17-genoffice.md](docs/17-genoffice.md) |
 | 可选 | Obsidian（Markdown 知识库） | 1.14.4 | winget | [19-obsidian.md](docs/19-obsidian.md) |
+| 可选 | PowerToys（微软效率工具箱） | 0.101.2362.0 | winget | [20-powertoys.md](docs/20-powertoys.md) |
 
 ## 快速开始
 
@@ -103,6 +104,7 @@ Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFIL
 | [17-genoffice.md](docs/17-genoffice.md) | GenOffice：Genspark 开源 AI Office，Word/Excel/PPT/PDF + Super Agent，排版不翻车 |
 | [18-jq-statusline.md](docs/18-jq-statusline.md) | jq + Claude Code 两行状态栏：✳模型·版本·目录·(分支)·增删行 / 🧠上下文进度条·轮数·时长·时钟 |
 | [19-obsidian.md](docs/19-obsidian.md) | Obsidian：本地优先 Markdown 双链知识库，笔记是纯 .md 零锁定 |
+| [20-powertoys.md](docs/20-powertoys.md) | PowerToys：微软效率全家桶——Alt+Space 启动器、FancyZones 分区、批量重命名、OCR |
 
 ## License 与贡献
 
