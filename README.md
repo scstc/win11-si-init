@@ -27,7 +27,7 @@
 | 账号与协作 | SSH 密钥（ed25519） | — | `ssh-keygen` | [06-ssh-github.md](docs/06-ssh-github.md) |
 | 账号与协作 | GitHub CLI | 2.102.0 | winget + 设备码授权 | [07-github-cli.md](docs/07-github-cli.md) |
 | 账号与协作 | GitLab CLI（glab） | 1.123.0 | winget + PAT | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
-| 可选 | Orca（AI 浏览器） | 1.4.224 | winget | [15-orca.md](docs/15-orca.md) |
+| 可选 | Orca（ADE 智能体开发环境） | 1.4.224 | winget | [15-orca.md](docs/15-orca.md) |
 | 可选 | DBX（数据库客户端） | 0.6.45 | winget | [14-dbx.md](docs/14-dbx.md) |
 
 ## 快速开始
@@ -82,7 +82,7 @@ irm https://raw.githubusercontent.com/scstc/win11-si-init/main/scripts/install-b
 | [12-wsl.md](docs/12-wsl.md) | WSL 3.x：不要用 winget 装（源里是 2.x 旧版），直装 3.x 自带 wslc 容器指令 |
 | [13-gitlab-cli.md](docs/13-gitlab-cli.md) | GitLab CLI：对接自建 GitLab 实例，PAT 登录与 http 协议坑的修法 |
 | [14-dbx.md](docs/14-dbx.md) | DBX：15MB 轻量数据库客户端，MySQL 到 ClickHouse 一个不落 |
-| [15-orca.md](docs/15-orca.md) | Orca：Stably 出品的 AI 浏览器，一条 winget 的事 |
+| [15-orca.md](docs/15-orca.md) | Orca：ADE 智能体开发环境，把 Claude Code / Codex 等多智能体并行编排的「舰队指挥台」 |
 
 ## License 与贡献
 

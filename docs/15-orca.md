@@ -1,6 +1,15 @@
-# Orca（AI 浏览器）
+# Orca（ADE · 智能体开发环境）
 
-> Stably 出品的 AI 浏览器 / 智能体（GitHub: stablyai/orca），把「浏览网页」变成可交给智能体执行的操作。AI 开发者用它让智能体实际操作网页（打开、抓取、填表单），比纯 API 调用更接近真实用户行为，适合调试 web 类工具与提示词。
+> Stably 出品的 **ADE（Agentic Development Environment，智能体开发环境）**，口号 "The AI Orchestrator for 100x builders"（GitHub: stablyai/orca，MIT 开源）。核心玩法：**并行运行一支编码智能体舰队**——Claude Code、Codex、Grok、Cursor、Copilot 等 20+ 终端智能体都能挂进 Orca，各自独立 git worktree 同时干活，你负责监督、比较、合并最优结果。装好本手册的 Claude Code 与 Codex 后，Orca 是把它们「多开」的编排台。
+
+核心特性（截至 2026-10）：
+
+- **Parallel Worktrees**：每个智能体一个独立 worktree，互不踩脚
+- **Mobile Companion**：iOS / Android 上随时盯进度、发指令
+- **Terminal Splits**：WebGL 渲染的高性能终端分屏
+- **Design Mode**：点选 UI 元素直接把 HTML/CSS/截图发给智能体
+- **GitHub / Linear 原生集成**、可脚本化的 `orca` CLI
+- 桌面端（Win/macOS/Linux）+ 移动端；SSH worktree 支持远程运行
 
 ## 安装
 
@@ -14,7 +23,7 @@ winget install --id StablyAI.Orca -e
 # https://github.com/stablyai/orca/releases
 ```
 
-推荐方式 A：浏览器类应用迭代快，走 winget 渠道可与其他工具一起 `winget upgrade` 统一升级，不必定期盯官网。
+推荐方式 A：这类应用迭代快，走 winget 渠道可与其他工具一起 `winget upgrade` 统一升级，不必定期盯官网。
 
 ## 验证
 
@@ -32,7 +41,7 @@ Orca  StablyAI.Orca  1.4.224  winget
 
 ## 配置
 
-无本地必配项。首次启动按应用内引导完成账号 / 服务设置即可；智能体与浏览器行为的选项在应用内按需调整，默认值可直接用。
+无本地必配项。首次启动按应用内引导登录；已装好的 Claude Code / Codex 会被自动识别，可直接建 worktree 开跑。智能体与运行选项在应用内按需调整，默认值可直接用。
 
 ## 常见坑
 
