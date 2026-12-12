@@ -9,12 +9,7 @@
 - **OpenSSH 客户端**：Win11 自带（`ssh-keygen` / `ssh` 开箱即用），无需安装。
 - **GitHub CLI（gh）**：设备码登录和上传公钥都靠它。
 
-```powershell
-# 推荐渠道：winget（机器级安装，需管理员；截至 2026-10 源里 2.102.0）
-winget install --id GitHub.cli -e
-```
-
-备选：GitHub Releases 手动下 MSI（`https://github.com/cli/cli/releases`），详见 [07-github-cli.md](07-github-cli.md)。
+从 [GitHub CLI 最新发布](https://github.com/cli/cli/releases/latest) 下载对应系统架构的 MSI，安装方法见 [07-github-cli.md](07-github-cli.md)。
 
 ### 第 1 步：生成密钥
 

@@ -43,8 +43,10 @@ claude --version
 **Git 可选，装了解锁 Bash 工具**：Git for Windows 对 Claude Code 是"可选非必需"——没装时它用内置 PowerShell 工具执行命令；装了之后 Bash / Monitor 工具可用：
 
 ```powershell
-winget install --id Git.Git -e    # 截至 2026-10 源里 2.55.0
+winget install --id Git.Git -e --source winget
 ```
+
+需要核对最新稳定版时，见 [Git for Windows 安装](03-git.md#安装)。
 
 若装了 Git 但 Claude Code 找不到 bash.exe，在 `~/.claude/settings.json` 里显式指定路径：
 

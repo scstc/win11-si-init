@@ -13,17 +13,13 @@
 
 ## 安装
 
-（截至 2026-10，最新 1.4.224）
+Orca 是可选工具，单独安装。截至 2026-12-12，官方最新稳定版是 `1.4.306`，WinGet 提供 `1.4.305`。
+
+从 [Orca 最新发布](https://github.com/stablyai/orca/releases/latest) 下载 `orca-windows-setup.exe`（x64）或 `orca-windows-setup-arm64.exe`（ARM64）。WinGet 同步同一版本后也可用以下命令安装。
 
 ```powershell
-# 方式 A（推荐）：winget
-winget install --id StablyAI.Orca -e
-
-# 方式 B：GitHub Releases 手动下载
-# https://github.com/stablyai/orca/releases
+winget install --id StablyAI.Orca -e --source winget
 ```
-
-推荐方式 A：这类应用迭代快，走 winget 渠道可与其他工具一起 `winget upgrade` 统一升级，不必定期盯官网。
 
 ## 验证
 
@@ -34,7 +30,7 @@ winget list --id StablyAI.Orca -e
 预期输出（节选，版本随源更新）：
 
 ```text
-Orca  StablyAI.Orca  1.4.224  winget
+Orca  StablyAI.Orca  1.4.306  winget
 ```
 
 （也可从开始菜单启动确认能打开。）
@@ -46,5 +42,5 @@ Orca  StablyAI.Orca  1.4.224  winget
 ## 常见坑
 
 - ⚠️ winget 源版本落后于 GitHub Releases：追新去 releases 页手动下载安装
-- 升级：`winget upgrade StablyAI.Orca`
+- 升级可运行 [最新安装包](https://github.com/stablyai/orca/releases/latest)，WinGet 已同步时也可用 `winget upgrade --id StablyAI.Orca -e`。
 - 卸载：`winget uninstall StablyAI.Orca`

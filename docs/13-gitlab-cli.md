@@ -6,17 +6,14 @@
 
 ## 安装
 
-（截至 2026-10，最新 1.123.0）
+截至 2026-12-12，官方最新稳定版是 `1.138.0`。系统层脚本会先查询官方版本，再让 WinGet 安装对应版本。
 
 ```powershell
-# 方式 A（推荐）：winget，用户级安装（%LOCALAPPDATA%\Programs\glab），无需管理员
-winget install --id GLab.GLab -e
-
-# 方式 B：GitHub Releases 手动下载
-# https://github.com/gitlab-org/cli/releases
+winget show --id GLab.GLab -e --source winget
+winget install --id GLab.GLab -e --source winget
 ```
 
-推荐方式 A：装完 `winget upgrade GLab.GLab` 一条命令跟进版本；用户级安装不污染系统目录、不需要管理员权限。装完重开终端。
+WinGet 若尚未同步最新版，从 [GitLab CLI 最新发布](https://gitlab.com/gitlab-org/cli/-/releases/permalink/latest) 下载对应架构的 Windows 安装包。装完重开终端。
 
 ## 验证
 
@@ -24,10 +21,10 @@ winget install --id GLab.GLab -e
 glab version
 ```
 
-预期输出第一行：
+预期版本输出（省略末尾提交号）：
 
 ```text
-glab version 1.123.0
+glab 1.138.0
 ```
 
 ## 配置
@@ -66,7 +63,7 @@ git config user.email "<你的邮箱>"
 
 - ⚠️ 登录成功但命令报 "server gave HTTP response to HTTPS client"：根因是 glab 对该主机默认走 https，而自建实例是 http。解法即上面配置第 3 步 —— 在 `%LOCALAPPDATA%\glab-cli\config.yml` 的 hosts 条目里显式写 `api_protocol: http`（连同 `api_host`、`git_protocol`），保存后即生效
 - ⚠️ token scope 勾少了：只勾 api 时 glab 子命令正常，但 git over http 拉推会被拒；补 `read_repository` / `write_repository` 后重新生成 token 再认证
-- 升级：`winget upgrade GLab.GLab`
+- 升级可用 `winget upgrade --id GLab.GLab -e`，或运行 [最新 Windows 安装包](https://gitlab.com/gitlab-org/cli/-/releases/permalink/latest)。
 - 卸载：`winget uninstall GLab.GLab`；残留配置在 `%LOCALAPPDATA%\glab-cli\`，凭据在 Windows 凭据管理器（`cmdkey /list | findstr /i gitlab` 可查），需要彻底清除时手动删
 
 常用命令速查：

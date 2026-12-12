@@ -4,15 +4,14 @@
 
 ## 安装
 
-截至 2026-10 的渠道对比：
+截至 2026-12-12，Git for Windows 最新稳定版是 `2.56.1.windows.2`，对应 WinGet 版本 `2.56.1.2`。系统层脚本会先查询官方版本，再让 WinGet 安装对应版本。手动安装时也可以先比较两个渠道。
 
 ```powershell
-# 方式 A（推荐）：winget
-winget install --id Git.Git -e
+winget show --id Git.Git -e --source winget
+winget install --id Git.Git -e --source winget
 ```
 
-- **winget（推荐）**：一条命令完成，后续纳入 `winget upgrade` 统一升级。源里版本略滞后属正常现象（截至 2026-10：源里 2.55.0，官方最新 2.56.0.2）。
-- **官网 / GitHub Releases**：需要最新版时去 <https://git-scm.com/download/win> 手动下载安装包（托管在 GitHub Releases），安装向导一路默认即可。
+WinGet 若尚未同步最新版，从 [Git for Windows 最新发布](https://github.com/git-for-windows/git/releases/latest) 下载对应系统架构的安装包。
 
 安装完**重开一个终端**，让 PATH 生效。
 
@@ -22,10 +21,10 @@ winget install --id Git.Git -e
 git --version
 ```
 
-预期输出（截至 2026-10，随版本变化）：
+预期输出（版本随发布变化）：
 
 ```text
-git version 2.55.0.windows.1
+git version 2.56.1.windows.2
 ```
 
 ## 配置

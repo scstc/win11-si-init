@@ -2,7 +2,7 @@
 
 > 全新 Windows 11 → 30 分钟，搭好一台能跑 Claude Code / Codex 的 AI 开发工作站。SI = Super Intelligence。
 
-本手册由一份**真实的全新 Win11 装机记录**改写而来：所有版本号、安装命令、踩坑记录都来自实际安装与验证（版本截至 2026-10），不是官网文档的拼贴。每篇统一结构：**安装 → 验证 → 配置 → 常见坑**，所有命令块可直接复制执行。
+本手册由一份**真实的全新 Win11 装机记录**改写而来。安装命令和版本随工具更新，每篇按**安装 → 验证 → 配置 → 常见坑**编排。
 
 适用对象：拿到一台全新 Win11（或刚重装系统）、需要跑 AI 编程工具链的开发者。不需要提前装任何东西——Win11 自带 winget 和 Windows PowerShell，从零开始即可。
 
@@ -10,7 +10,7 @@
 
 ## 读完你能得到什么
 
-一台具备以下完整工具链的工作站（版本截至 2026-10，会随时间变化，以命令实际输出为准）：
+一台具备以下完整工具链的工作站。版本以 2026-10 的装机记录和各行复核日期为参考，安装时以各渠道实际发布为准。
 
 | 层 | 组件 | 版本 | 渠道 | 文档 |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 终端底座 | Windows Terminal | 1.25 | winget（预装升级） | [02-windows-terminal.md](docs/02-windows-terminal.md) |
 | 终端底座 | Oh My Posh + Nerd Font | 31.8.0 / CaskaydiaCove NF | winget | [05-oh-my-posh.md](docs/05-oh-my-posh.md) |
 | 终端底座 | Coreutils for Windows（微软官方） | 2026.9.3（uutils 0.11.0） | winget | [16-coreutils.md](docs/16-coreutils.md) |
-| 语言与工具链 | Git | 2.55.0 | winget | [03-git.md](docs/03-git.md) |
+| 语言与工具链 | Git for Windows | 2.56.1.windows.2（2026-12-12） | 官方版本 + WinGet | [03-git.md](docs/03-git.md) |
 | 语言与工具链 | Node.js | 24.20.0 LTS（脚本默认）/ 26.8.1 Current（自选） | winget | [04-nodejs.md](docs/04-nodejs.md) |
 | 语言与工具链 | VS Code | 1.141.2 | winget | [11-vscode.md](docs/11-vscode.md) |
 | 语言与工具链 | jq（statusLine 依赖） | 1.8.2 | winget | [18-jq-statusline.md](docs/18-jq-statusline.md) |
@@ -27,9 +27,9 @@
 | AI 工具 | Codex CLI | 0.163.0 | 官方 `irm` 脚本 | [09-codex.md](docs/09-codex.md) |
 | AI 工具 | Magpie | 0.1.6274（2026-12-12） | 官方 Windows 下载 | [10-magpie.md](docs/10-magpie.md) |
 | 账号与协作 | SSH 密钥（ed25519） | — | `ssh-keygen` | [06-ssh-github.md](docs/06-ssh-github.md) |
-| 账号与协作 | GitHub CLI | 2.102.0 | winget + 设备码授权 | [07-github-cli.md](docs/07-github-cli.md) |
-| 账号与协作 | GitLab CLI（glab） | 1.123.0 | winget + PAT | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
-| 可选 | Orca（ADE 智能体开发环境） | 1.4.224 | winget | [15-orca.md](docs/15-orca.md) |
+| 账号与协作 | GitHub CLI | 2.107.0（2026-12-12） | GitHub Releases MSI | [07-github-cli.md](docs/07-github-cli.md) |
+| 账号与协作 | GitLab CLI（glab） | 1.138.0（2026-12-12） | 官方版本 + WinGet | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
+| 可选 | Orca（ADE 智能体开发环境） | 1.4.306（2026-12-12） | GitHub Releases | [15-orca.md](docs/15-orca.md) |
 | 可选 | DBX（数据库客户端） | 0.6.45 | winget | [14-dbx.md](docs/14-dbx.md) |
 | 可选 | GenOffice（AI Office 套件） | 0.11.829 | GitHub Releases | [17-genoffice.md](docs/17-genoffice.md) |
 | 可选 | Obsidian（Markdown 知识库） | 1.14.4 | winget | [19-obsidian.md](docs/19-obsidian.md) |
@@ -56,9 +56,10 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\install-admin.ps1
 pwsh -Command "Copy-Item .\scripts\profile.template.ps1 $PROFILE -Force"
 ```
 
-两条注意事项：
+注意事项：
 
 - ① 必须在**纯 PowerShell 窗口**里跑，别从 Git Bash 发起——Codex 官方安装器会被 MSYS 的 tar 污染 PATH 而失败（详见 [09-codex.md](docs/09-codex.md)）。
+- ② 安装 Git、`gh` 和 `glab` 时会查询官方最新稳定版。Git 和 `glab` 使用 WinGet 安装对应版本，`gh` 直接使用官方 MSI。WinGet 尚未同步时，脚本会给出官方安装包入口。
 - 已有 Node 环境的机器，也可以跑 `node .\cli.mjs`（或发布后 `npx win11-si-init`）进入交互菜单，效果等同上面三条命令。
 
 不想克隆仓库？**零依赖一行命令**（从本仓库直拉脚本，连 Node 都不需要）：

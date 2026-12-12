@@ -10,7 +10,7 @@
 - 解法：`winget install --id Microsoft.PowerShell -e --installer-type wix` 装 MSI 版，或去 GitHub Releases 下载 MSI；官方 7.7.0 起不再提供 MSI，想留 MSI / LTS 线就停在 7.6.x
 
 ### winget 装到的版本偏旧
-- 症状：winget 装出的版本低于官方最新（如 Git 2.55.0 对 2.56.0.2、Claude Code 2.1.296 对 2.1.301）
+- 症状：winget 装出的版本低于官方最新（例如 2026-12-12 的 GitHub CLI 为 `2.106.1` 对 `2.107.0`，Orca 为 `1.4.305` 对 `1.4.306`）。
 - 根因：winget 源索引比上游发布慢一拍，滞后一两个补丁版属正常
 - 解法：可接受就继续用 winget；追新去 GitHub Releases 或官方安装脚本
 

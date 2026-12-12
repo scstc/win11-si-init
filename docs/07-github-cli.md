@@ -4,19 +4,14 @@
 
 ## 安装
 
-```powershell
-# 方式 A（推荐）：winget —— 机器级安装，需管理员；升级统一走 winget（截至 2026-10 源里 2.102.0）
-winget install --id GitHub.cli -e
+截至 2026-12-12，官方最新稳定版是 `2.107.0`。从 [GitHub CLI 最新发布](https://github.com/cli/cli/releases/latest) 下载 `gh_<版本>_windows_amd64.msi`（x64）或 `gh_<版本>_windows_arm64.msi`（ARM64）。系统层脚本会按系统架构下载并校验 MSI 的 SHA-256。
 
-# 方式 B：GitHub Releases 手动下 MSI
-# https://github.com/cli/cli/releases 下载 gh_<版本>_windows_amd64.msi 双击安装
-```
-
-推荐 winget：装机和以后升级都是一条命令，不必盯 releases 页。装完重开终端使 PATH 生效。
+WinGet 发布相同版本后，也可用 `winget install --id GitHub.cli -e --source winget`。装完重开终端使 PATH 生效。
 
 ## 验证
 
 ```powershell
+gh --version
 gh auth status
 ```
 
@@ -68,14 +63,15 @@ gh auth refresh -h github.com -s admin:public_key
 
 ⚠️ **传公钥前缺 scope（实测踩过）**：症状同上，`gh auth refresh -s admin:public_key` 解决，刷新后无需重新登录。
 
-⚠️ **机器级安装要管理员窗口**：winget 装的是机器级 MSI，普通终端会卡 UAC 弹窗或失败，用管理员 PowerShell 装。
+⚠️ **机器级安装需要管理员权限**。在管理员 PowerShell 中运行系统层脚本，或按 MSI 的安装提示完成提权。
 
 ⚠️ **多账号**：多次 `gh auth login` 可添加多个账号，`gh auth switch` 切换当前账号，不必反复登出。
 
-**升级与卸载**：
+升级时可直接运行 [最新 MSI](https://github.com/cli/cli/releases/latest) 覆盖安装。若 WinGet 已同步最新版，可先用 `winget upgrade --id GitHub.cli -e`。
+
+卸载命令如下。
 
 ```powershell
-winget upgrade --id GitHub.cli -e     # 升级
 gh auth logout                        # 卸载前退出登录
 winget uninstall --id GitHub.cli -e   # 卸载
 ```
