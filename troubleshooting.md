@@ -4,10 +4,10 @@
 
 ## 安装渠道与版本
 
-### PowerShell 7 装成了商店沙箱版
-- 症状：winget 装的 PowerShell 7.6+ 不支持 PSRemoting、无法设置 LocalMachine 执行策略
-- 根因：7.6.0 起 `winget install Microsoft.PowerShell` 默认安装 MSIX 商店沙箱版
-- 解法：`winget install --id Microsoft.PowerShell -e --installer-type wix` 装 MSI 版，或去 GitHub Releases 下载 MSI；官方 7.7.0 起不再提供 MSI，想留 MSI / LTS 线就停在 7.6.x
+### PowerShell 7 无法配置入站远程会话或机器级执行策略
+- 症状：配置入站 WSMan 或执行 `Set-ExecutionPolicy -Scope LocalMachine` 时失败。
+- 根因：MSIX 按当前用户安装，限制写入 `$PSHOME`。[微软安装说明](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows#limitations-of-a-msix-based-installation)
+- 解法：需要这些功能时使用 [PowerShell 7.6 LTS 的 MSI](docs/01-powershell.md#安装)。
 
 ### winget 装到的版本偏旧
 - 症状：winget 装出的版本低于官方最新（例如 2026-12-12 的 GitHub CLI 为 `2.106.1` 对 `2.107.0`，Orca 为 `1.4.305` 对 `1.4.306`）。

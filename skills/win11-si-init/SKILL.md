@@ -53,11 +53,11 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\w
 | Codex CLI | `irm https://chatgpt.com/codex/install.ps1 \| iex` | ⚠️ 必须纯 PowerShell 环境；从 Git Bash 发起前先重置 `$env:Path`（Machine+User 注册表值） |
 | Magpie | `magpie update` | 也可以在应用内检查更新 |
 | GenOffice | GitHub Releases `GenOfficeSetup-<版本>-x64.exe /S`（或应用内自更新） | ⚠️ winget 无此包 |
-| PowerShell | `winget upgrade --id Microsoft.PowerShell -e --installer-type wix` | ⚠️ 不带 `--installer-type wix` 会装成商店沙箱版 |
+| PowerShell | `winget upgrade --id Microsoft.PowerShell -e --source winget --installer-type msix` | 适用于已安装 MSIX 的稳定版；使用 7.6 LTS MSI 时从官方发布页获取对应版本 |
 | WSL | `wsl --update --web-download` | ⚠️ 不走 winget（源里是旧版） |
 | winget 渠道其余 | `winget upgrade --id <ID> -e` | Git.Git / OpenJS.NodeJS(.LTS) / Microsoft.WindowsTerminal / JanDeDobbeleer.OhMyPosh / Microsoft.VisualStudioCode / GitHub.cli / GLab.GLab / StablyAI.Orca / t8y2.DBX / Microsoft.Coreutils |
 
-- winget 的 MSI 类升级（Git/Node/gh/PowerShell 等）需要管理员权限：用 `Start-Process pwsh -Verb RunAs` 提权执行并告知用户会弹 UAC。
+- winget 的机器级 MSI 升级（Git/Node/gh 等）需要管理员权限：用 `Start-Process pwsh -Verb RunAs` 提权执行并告知用户会弹 UAC。
 - 每项升级后验证版本（`--version` / `winget list`），如实汇报成功与失败。
 
 ### 第 5 步：用户拒绝/忽略时
@@ -68,7 +68,6 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\skills\w
 ## 红线
 
 - 升级属于改系统的操作：**没有用户明确同意，一条升级命令都不执行**
-- PowerShell 升级不离开 MSI 线就不用 `--installer-type wix` 之外的参数组合
 - 汇报只陈述事实：哪个成功、哪个失败、失败输出是什么
 
 ## 可选：进入会话自动巡检

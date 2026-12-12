@@ -14,7 +14,7 @@
 
 | 层 | 组件 | 版本 | 渠道 | 文档 |
 |---|---|---|---|---|
-| 终端底座 | PowerShell 7 | 7.6.7（7.6 LTS） | GitHub MSI | [01-powershell.md](docs/01-powershell.md) |
+| 终端底座 | PowerShell 7 | 7.7.1（2026-12-12） | WinGet MSIX | [01-powershell.md](docs/01-powershell.md) |
 | 终端底座 | Windows Terminal | 1.25 | winget（预装升级） | [02-windows-terminal.md](docs/02-windows-terminal.md) |
 | 终端底座 | Oh My Posh + Nerd Font | 31.8.0 / CaskaydiaCove NF | winget | [05-oh-my-posh.md](docs/05-oh-my-posh.md) |
 | 终端底座 | Coreutils for Windows（微软官方） | 2026.9.3（uutils 0.11.0） | winget | [16-coreutils.md](docs/16-coreutils.md) |
@@ -40,7 +40,7 @@
 前置一步（仅全新机器需要）：先装 PowerShell 7 本体，装完重开终端，以下命令都在 PowerShell 7 里执行——
 
 ```powershell
-winget install --id Microsoft.PowerShell -e --installer-type wix   # 必须带 wix，原因见 docs/01
+winget install --id Microsoft.PowerShell -e --source winget --installer-type msix
 ```
 
 然后在仓库根目录依次跑三条命令：

@@ -59,9 +59,17 @@ $goLatest = (Gh-Latest 'genspark-ai/genoffice') -replace '^v', ''
 $rows.Add([pscustomobject]@{ 工具 = 'GenOffice'; 本机 = $goReg; 最新 = $goLatest; 忽略 = (Ig-State 'genoffice' $goLatest); 升级方式 = '应用内检查更新，或 GitHub Releases 重跑 Setup /S' })
 if ((Ver $goReg) -and (Ver $goLatest) -and (Ver $goReg) -lt (Ver $goLatest) -and -not (Is-Ignored 'genoffice' $goLatest)) { $pending.Add("GenOffice $($goReg) → $($goLatest)") }
 
-$psLatest = (Gh-Latest 'PowerShell/PowerShell') -replace '^v', ''
+$psLatest = try {
+    $psBuild = Invoke-RestMethod 'https://aka.ms/pwsh-buildinfo-stable' -TimeoutSec 15 -ErrorAction Stop
+    if ($psBuild.ReleaseTag -match '^v(\d+\.\d+\.\d+)$') { $Matches[1] } else { '查询失败' }
+} catch { '查询失败' }
 $psV = $PSVersionTable.PSVersion.ToString()
-$rows.Add([pscustomobject]@{ 工具 = 'PowerShell'; 本机 = $psV; 最新 = $psLatest; 忽略 = (Ig-State 'powershell' $psLatest); 升级方式 = 'winget upgrade Microsoft.PowerShell --installer-type wix（留在 MSI/LTS 线）' })
+$psUpgrade = if ($PSHOME -like '*\WindowsApps\*') {
+    'winget upgrade --id Microsoft.PowerShell -e --source winget --installer-type msix'
+} else {
+    '官方稳定版用 MSIX，7.6 LTS 用 GitHub Releases 的 MSI'
+}
+$rows.Add([pscustomobject]@{ 工具 = 'PowerShell'; 本机 = $psV; 最新 = $psLatest; 忽略 = (Ig-State 'powershell' $psLatest); 升级方式 = $psUpgrade })
 if ((Ver $psV) -and (Ver $psLatest) -and (Ver $psV) -lt (Ver $psLatest) -and -not (Is-Ignored 'powershell' $psLatest)) { $pending.Add("PowerShell $($psV) → $($psLatest)") }
 
 $wslLine = if (Get-Command wsl.exe -ErrorAction SilentlyContinue) { ((wsl --version 2>$null | Out-String) -replace "`0", '') } else { '' }
