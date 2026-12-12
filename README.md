@@ -25,7 +25,7 @@
 | 语言与工具链 | WSL 3.x | 3.0.3 | `wsl --install --web-download` | [12-wsl.md](docs/12-wsl.md) |
 | AI 工具 | Claude Code | 2.1.301 | 官方 `irm` 脚本 | [08-claude-code.md](docs/08-claude-code.md) |
 | AI 工具 | Codex CLI | 0.163.0 | 官方 `irm` 脚本 | [09-codex.md](docs/09-codex.md) |
-| AI 工具 | cc-switch | 4.0.13 | GitHub MSI | [10-cc-switch.md](docs/10-cc-switch.md) |
+| AI 工具 | Magpie | 0.1.6274（2026-12-12） | 官方 Windows 下载 | [10-magpie.md](docs/10-magpie.md) |
 | 账号与协作 | SSH 密钥（ed25519） | — | `ssh-keygen` | [06-ssh-github.md](docs/06-ssh-github.md) |
 | 账号与协作 | GitHub CLI | 2.102.0 | winget + 设备码授权 | [07-github-cli.md](docs/07-github-cli.md) |
 | 账号与协作 | GitLab CLI（glab） | 1.123.0 | winget + PAT | [13-gitlab-cli.md](docs/13-gitlab-cli.md) |
@@ -94,7 +94,7 @@ Copy-Item -Recurse $env:TEMP\win11-si-init\skills\win11-si-init "$env:USERPROFIL
 | [07-github-cli.md](docs/07-github-cli.md) | GitHub CLI：设备码登录、noreply 邮箱防隐私泄露、公钥免网页上传 |
 | [08-claude-code.md](docs/08-claude-code.md) | Claude Code：官方一行命令装 native 版，自动更新，别混装 winget 版 |
 | [09-codex.md](docs/09-codex.md) | Codex CLI：OpenAI 的编程代理，官方安装器有 Git Bash 环境大坑 |
-| [10-cc-switch.md](docs/10-cc-switch.md) | cc-switch：十个 AI 工具的供应商配置一键切换，集中管理 MCP 与 Skills |
+| [10-magpie.md](docs/10-magpie.md) | Magpie：给 Claude Code 和 Codex 切换模型，附 BoCloud 插件安装步骤 |
 | [11-vscode.md](docs/11-vscode.md) | VS Code：默认终端指向 pwsh，挂 Claude Code / Copilot 扩展与设置同步 |
 | [12-wsl.md](docs/12-wsl.md) | WSL 3.x：不要用 winget 装（源里是 2.x 旧版），直装 3.x 自带 wslc 容器指令 |
 | [13-gitlab-cli.md](docs/13-gitlab-cli.md) | GitLab CLI：对接自建 GitLab 实例，PAT 登录与 http 协议坑的修法 |

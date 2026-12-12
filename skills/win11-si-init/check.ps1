@@ -41,11 +41,17 @@ $codexV = if (Test-Path $codexExe) { (& $codexExe --version 2>$null) -replace 'c
 $rows.Add([pscustomobject]@{ 工具 = 'Codex CLI'; 本机 = $codexV; 最新 = $codexLatest; 忽略 = (Ig-State 'codex' $codexLatest); 升级方式 = 'irm https://chatgpt.com/codex/install.ps1 | iex（纯 PowerShell 窗口）' })
 if ((Ver $codexV) -and (Ver $codexLatest) -and (Ver $codexV) -lt (Ver $codexLatest) -and -not (Is-Ignored 'codex' $codexLatest)) { $pending.Add("Codex CLI $($codexV) → $($codexLatest)") }
 
-$ccReg = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
-    Where-Object { $_.DisplayName -eq 'CC Switch' }).DisplayVersion
-$ccLatest = (Gh-Latest 'farion1231/cc-switch') -replace '^v', ''
-$rows.Add([pscustomobject]@{ 工具 = 'cc-switch'; 本机 = $ccReg; 最新 = $ccLatest; 忽略 = (Ig-State 'cc-switch' $ccLatest); 升级方式 = 'winget upgrade farion1231.CC-Switch -e（追最新走 GitHub MSI）' })
-if ((Ver $ccReg) -and (Ver $ccLatest) -and (Ver $ccReg) -lt (Ver $ccLatest) -and -not (Is-Ignored 'cc-switch' $ccLatest)) { $pending.Add("cc-switch $($ccReg) → $($ccLatest)") }
+$magpieExe = Get-Command magpie -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$magpieV = if ($magpieExe) {
+    $versionLine = (& $magpieExe.Source --version 2>$null | Out-String).Trim()
+    if ($versionLine -match '^magpie\s+v?(\d+\.\d+\.\d+)$') { $Matches[1] } else { '查询失败' }
+} else { '未装或不在 PATH' }
+$magpieLatest = try {
+    $release = Invoke-RestMethod 'https://usemagpie.ai/api/latest' -TimeoutSec 15 -ErrorAction Stop
+    if ($release.version -match '^\d+\.\d+\.\d+$') { $release.version } else { '查询失败' }
+} catch { '查询失败' }
+$rows.Add([pscustomobject]@{ 工具 = 'Magpie'; 本机 = $magpieV; 最新 = $magpieLatest; 忽略 = (Ig-State 'magpie' $magpieLatest); 升级方式 = 'magpie update（或应用内检查更新）' })
+if ((Ver $magpieV) -and (Ver $magpieLatest) -and (Ver $magpieV) -lt (Ver $magpieLatest) -and -not (Is-Ignored 'magpie' $magpieLatest)) { $pending.Add("Magpie $($magpieV) → $($magpieLatest)") }
 
 $goReg = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
     Where-Object { $_.DisplayName -like 'GenOffice*' }).DisplayVersion

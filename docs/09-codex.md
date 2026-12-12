@@ -1,6 +1,6 @@
 # Codex CLI
 
-> OpenAI 官方的终端 AI 编程代理：在项目目录里跑 `codex`，对话式改代码、执行命令。与 Claude Code 定位相近、可以并存，两者都用 cc-switch 统一管理供应商配置。
+> OpenAI 官方的终端 AI 编程代理。在项目目录里跑 `codex`，即可对话式改代码、执行命令。
 
 ## 安装
 
@@ -47,7 +47,7 @@ codex-cli 0.163.0
 
 - 配置与凭据都在 `~/.codex/`，正常使用不需要手改。
 - 项目级指令（作用相当于 CLAUDE.md）写在项目根目录的 `AGENTS.md`。
-- 同时在用 Claude Code 的话，建议装 cc-switch 统一管理 `~/.codex/` 的供应商切换，见下一篇。
+- 需要为 Claude Code 和 Codex 统一切换供应商或模型时，见 [Magpie 配置](10-magpie.md)。
 
 ## 常见坑
 
